@@ -165,7 +165,7 @@
   }
   .board-row{
     display:grid;
-    grid-template-columns:58px 1fr auto;
+    grid-template-columns:78px 1fr auto;
     gap:14px;
     align-items:center;
     padding:16px 18px;
@@ -185,10 +185,12 @@
     .board-row{animation:none;opacity:1;}
   }
   .board-day{
-    font-size:11px;color:#9FD3D6;letter-spacing:.06em;
-    border:1px solid rgba(159,211,214,.5);
-    border-radius:20px;text-align:center;padding:3px 0;
+    display:flex;flex-direction:column;gap:2px;
+    border-left:2px solid rgba(159,211,214,.5);
+    padding-left:10px;
   }
+  .board-day b{font-size:11px;color:#9FD3D6;letter-spacing:.06em;font-weight:600;}
+  .board-day span{font-size:10px;color:#7FA9AC;letter-spacing:.02em;}
   .board-main .b-name{
     font-family:'IBM Plex Sans',sans-serif;
     font-size:16px;font-weight:600;color:#fff;
@@ -413,6 +415,35 @@
     font-family:'IBM Plex Mono',monospace;
     font-size:11px;color:var(--ink-soft);letter-spacing:.06em;
   }
+
+  /* ---------- countdown + booking ---------- */
+  .trip-countdown{
+    margin-top:20px;
+    display:inline-flex;align-items:baseline;gap:10px;
+    font-family:'IBM Plex Mono',monospace;
+    background:var(--sea-deep);color:#EFEFE6;
+    padding:10px 16px;border-radius:20px;
+  }
+  .trip-countdown .tc-label{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#9FD3D6;}
+  .trip-countdown .tc-time{font-size:16px;font-weight:600;font-variant-numeric:tabular-nums;color:#fff;}
+  .b-window{font-variant-numeric:tabular-nums;}
+  .book-btn{
+    display:inline-flex;align-items:center;gap:5px;
+    margin-top:6px;
+    background:var(--amber);color:#2B1B04;
+    padding:6px 14px;border-radius:20px;
+    font-family:'IBM Plex Mono',monospace;
+    font-size:11px;letter-spacing:.08em;text-transform:uppercase;font-weight:600;
+    text-decoration:none;
+    transition:transform .12s, box-shadow .12s;
+  }
+  .book-btn:hover{transform:translateY(-1px);box-shadow:0 8px 16px -8px rgba(204,138,44,.7);}
+  .book-btn:focus-visible{outline:2px solid #fff;outline-offset:2px;}
+  .day-date{font-size:10.5px;color:#9FD3D6;letter-spacing:.04em;margin-top:2px;}
+  .tab .t-date{font-family:'IBM Plex Mono',monospace;font-size:9.5px;color:var(--ink-soft);margin-top:1px;}
+  .tab.active .t-date{color:#B9CBCE;}
+  .inline-link{color:var(--sea-deep);text-decoration-color:var(--sea);text-underline-offset:2px;font-weight:600;}
+  .inline-link:hover{color:var(--sea);}
 </style>
 
 <script>
@@ -452,6 +483,10 @@
     </div>
     <div class="route-line" id="route-line"></div>
     <p class="hero-sub">Two hikes, two archipelagos, and a great deal of turquoise water. Everything below is built to move — pick a day to open its ticket.</p>
+    <div class="trip-countdown" id="trip-countdown">
+      <span class="tc-label">Wheels up in</span>
+      <span class="tc-time" id="tc-time">—</span>
+    </div>
   </header>
 </div>
 
@@ -464,7 +499,7 @@
       <div class="progress-pill" id="progress-pill">0 / 9 secured</div>
     </div>
     <div class="board" id="board"></div>
-    <div class="board-foot">Everything else on this trip is walk-up access — these two are the only beaches with a hard booking window.</div>
+    <div class="board-foot">Everything else on this trip is walk-up access — these two are the only beaches with a hard booking window. Countdown targets are our best reading of each operator's stated pattern — worth a quick glance at the site itself once it flips to "book now."</div>
   </section>
 </div>
 
@@ -498,15 +533,21 @@
 
 <script>
 const ROUTE = ["OLB","CALA GONONE","VILLASIMIUS","LA MADDALENA","OLB"];
+const TRIP_START = "2026-07-22T00:00:00+02:00";
 
 const CRITICAL = [
-  { id:"beach-goloritze", day:1, name:"Cala Goloritzé", detail:"~€7pp · capped at 250 people at a time", window:"Opens on a rolling 72-hour window — book the moment it opens", dayLabel:"DAY 03" },
-  { id:"beach-brandinchi", day:1, name:'Cala Brandinchi — "Little Tahiti"', detail:"~€2pp entry · parking separate", window:"Opens 2 days before, at 6pm sharp — easy to miss", dayLabel:"DAY 05" }
+  { id:"beach-goloritze", name:"Cala Goloritzé", detail:"~€7pp · capped at 250 people at a time",
+    dayNum:"DAY 03", dayDate:"Fri 24 Jul", opensAt:"2026-07-21T00:00:00+02:00",
+    url:"https://heartofsardinia.com/cala-goloritze" },
+  { id:"beach-brandinchi", name:'Cala Brandinchi — "Little Tahiti"', detail:"~€2pp entry · parking separate",
+    dayNum:"DAY 05", dayDate:"Sun 26 Jul", opensAt:"2026-07-24T18:00:00+02:00",
+    url:"https://app.santeodorospiagge.cloud/prenotazioni?lang=en" }
 ];
 
 const DAYS = [
   {
     num:1, place:"Cala Gonone", title:"Arrival, no rest day",
+    date:"Wed 22 Jul", iso:"2026-07-22",
     loc:"Olbia → Cala Gonone · ~1h30 drive",
     fieldNote:null,
     timeline:[
@@ -522,6 +563,7 @@ const DAYS = [
   },
   {
     num:2, place:"Cala Gonone", title:"Two beaches: hike + easy",
+    date:"Thu 23 Jul", iso:"2026-07-23",
     loc:"Cala Fuili → Cala Luna → Cala Cartoe",
     fieldNote:null,
     timeline:[
@@ -538,10 +580,11 @@ const DAYS = [
   },
   {
     num:3, place:"→ Villasimius", title:"The big one: Goloritzé",
+    date:"Fri 24 Jul", iso:"2026-07-24",
     loc:"Cala Gonone → Golgo plateau → Villasimius",
     fieldNote:"This day is dominated by Goloritzé and the two drives either side of it. No room for a second beach — dedicate the whole day.",
     timeline:[
-      {time:"—", tag:"book", text:"Confirm your <b>Heart of Sardinia</b> booking for this exact date before setting off."},
+      {time:"—", tag:"book", text:"Confirm your booking on <a class=\"inline-link\" href=\"https://heartofsardinia.com/cala-goloritze\" target=\"_blank\" rel=\"noopener\">Heart of Sardinia</a> for this exact date before setting off — see the departures board up top for live status."},
       {time:"7:00am", tag:"drive", text:"Depart Cala Gonone → <b>Su Porteddu / Golgo plateau</b> trailhead near Baunei, ~1h45 on a winding road."},
       {time:"~8:45am", tag:"hike", text:"Hike down, ~1.5–2h."},
       {time:"~10:30am", tag:"beach", text:"Swim, snorkel, the Aguglia pinnacle and natural arch. Shade arrives by ~4pm — most people head out then."},
@@ -555,6 +598,7 @@ const DAYS = [
   },
   {
     num:4, place:"Villasimius", title:"Beach-hopping day",
+    date:"Sat 25 Jul", iso:"2026-07-25",
     loc:"Punta Molentis → Cala Pira → (Porto Sa Ruxi)",
     fieldNote:null,
     timeline:[
@@ -569,10 +613,11 @@ const DAYS = [
   },
   {
     num:5, place:"→ La Maddalena", title:"Beach break, then the island",
+    date:"Sun 26 Jul", iso:"2026-07-26",
     loc:"Villasimius → San Teodoro → Palau → ferry",
     fieldNote:'The Brandinchi stop pushes your La Maddalena arrival to ~2:30–3pm instead of early afternoon — you get the back half of the island day, not the whole thing. Worth it for the beach break on a long drive.',
     timeline:[
-      {time:"—", tag:"book", text:"Booked slot for <b>Cala Brandinchi</b> confirmed — remember, booked exactly 2 days ahead at 6pm."},
+      {time:"—", tag:"book", text:"Confirm your booking on <a class=\"inline-link\" href=\"https://app.santeodorospiagge.cloud/prenotazioni?lang=en\" target=\"_blank\" rel=\"noopener\">San Teodoro Spiagge</a> — see the departures board up top for live status."},
       {time:"7:00am", tag:"drive", text:"Depart Villasimius → San Teodoro, ~3h25–3h40. Coffee stop around Cagliari."},
       {time:"~10:45am", tag:"beach", text:'<b>Cala Brandinchi / "Little Tahiti"</b> — bright white sand, shallow turquoise water, pine forest backdrop, views to Tavolara. Budget 1.5–2h, it\'s a break, not a full beach day.'},
       {time:"~12:30pm", tag:"drive", text:"San Teodoro → Palau, ~1h05–1h10."},
@@ -589,6 +634,7 @@ const DAYS = [
   },
   {
     num:6, place:"→ Olbia · fly home", title:"Capriccioli, Principe, Porto Cervo",
+    date:"Mon 27 Jul", iso:"2026-07-27",
     loc:"La Maddalena → Palau → Costa Smeralda → OLB",
     fieldNote:"Porto Cervo doesn't wake up until 9–10pm — not compatible with leaving by 7pm. Treat it as an early dinner or aperitivo, not the full late-night scene.",
     timeline:[
@@ -630,16 +676,35 @@ function renderProgress(){
   document.getElementById("progress-pill").textContent = done + " / " + total + " secured";
 }
 
+// ---------- countdown helpers ----------
+function fmtCountdown(ms){
+  if(ms<=0) return null;
+  const s = Math.floor(ms/1000);
+  const d = Math.floor(s/86400);
+  const h = Math.floor((s%86400)/3600);
+  const m = Math.floor((s%3600)/60);
+  const sec = s%60;
+  if(d>0) return d+"d "+String(h).padStart(2,"0")+"h "+String(m).padStart(2,"0")+"m";
+  return String(h).padStart(2,"0")+"h "+String(m).padStart(2,"0")+"m "+String(sec).padStart(2,"0")+"s";
+}
+function windowInnerHtml(c){
+  const remaining = new Date(c.opensAt).getTime() - Date.now();
+  if(remaining<=0){
+    return '<a class="book-btn" href="'+c.url+'" target="_blank" rel="noopener">Book now <span class="arrow">→</span></a>';
+  }
+  return '<span class="b-window">Opens in '+fmtCountdown(remaining)+'</span>';
+}
+
 function renderBoard(){
   const el = document.getElementById("board");
   el.innerHTML = CRITICAL.map(c=>{
     const isBooked = booked.has(c.id);
     return '<div class="board-row '+(isBooked?'is-booked':'')+'">'
-      + '<div class="board-day">'+c.dayLabel+'</div>'
+      + '<div class="board-day"><b>'+c.dayNum+'</b><span>'+c.dayDate+'</span></div>'
       + '<div class="board-main">'
         + '<div class="b-name">'+c.name+'</div>'
         + '<div class="b-detail">'+c.detail+'</div>'
-        + '<div class="b-window">'+c.window+'</div>'
+        + '<div id="win-'+c.id+'">'+windowInnerHtml(c)+'</div>'
       + '</div>'
       + '<div class="board-check">'
         + '<span class="eyebrow" style="color:#B9CBCE;">'+(isBooked?'BOOKED':'MARK BOOKED')+'</span>'
@@ -650,6 +715,17 @@ function renderBoard(){
   renderProgress();
 }
 
+// ---------- tick: live countdowns, once a second ----------
+function tickCountdowns(){
+  CRITICAL.forEach(c=>{
+    const holder = document.getElementById("win-"+c.id);
+    if(holder) holder.innerHTML = windowInnerHtml(c);
+  });
+  const tripMs = new Date(TRIP_START).getTime() - Date.now();
+  const tc = document.getElementById("tc-time");
+  if(tc) tc.textContent = tripMs>0 ? fmtCountdown(tripMs) : "Bon voyage";
+}
+
 // ---------- render: tabs ----------
 function renderTabs(){
   const el = document.getElementById("tabs");
@@ -657,6 +733,7 @@ function renderTabs(){
     '<button class="tab '+(d.num===activeDay?'active':'')+'" onclick="setDay('+d.num+')">'
       + '<div class="t-num">DAY 0'+d.num+'</div>'
       + '<div class="t-place">'+d.place+'</div>'
+      + '<div class="t-date">'+d.date+'</div>'
     + '</button>'
   ).join("");
 }
@@ -690,7 +767,7 @@ function renderDay(){
     '<div class="ticket">'
       + '<div class="ticket-main">'
         + '<div class="ticket-head">'
-          + '<div><div class="eyebrow d-eyebrow">DAY 0'+d.num+' · '+d.place.toUpperCase()+'</div><h3>'+d.title+'</h3></div>'
+          + '<div><div class="eyebrow d-eyebrow">DAY 0'+d.num+' · '+d.place.toUpperCase()+'</div><h3>'+d.title+'</h3><div class="day-date" style="color:var(--sea-deep);">'+d.date+' 2026</div></div>'
         + '</div>'
         + '<div class="d-loc">'+d.loc+'</div>'
         + '<div style="height:18px;"></div>'
@@ -721,6 +798,8 @@ function toggle(id){
 renderBoard();
 renderTabs();
 renderDay();
+tickCountdowns();
+setInterval(tickCountdowns, 1000);
 </script>
 </body>
 </html>
