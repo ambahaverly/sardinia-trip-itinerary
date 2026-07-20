@@ -536,7 +536,7 @@
     <div class="notes-grid">
       <div class="note-card"><div class="n-h">Driving</div><p>Right-hand side. SS131 and SS125 are the main arteries — easy, well-marked. Days 3 and 5 are the long-haul days.</p></div>
       <div class="note-card"><div class="n-h">Dining hours</div><p>Nothing really gets going before 8pm, and terraces stay lively past 10 — plan your "special" nights accordingly, and your Porto Cervo night early.</p></div>
-      <div class="note-card"><div class="n-h">Snorkel gear</div><p>Worth packing your own mask — Cala Luna, Cala Cartoe, Punta Molentis, Cala Brandinchi and Capriccioli are all excellent for it.</p></div>
+      <div class="note-card"><div class="n-h">Snorkel gear</div><p>Worth packing your own mask — Cala Fuili, Cala Luna, Cala Cartoe, Cala Osalla, Punta Molentis, Cala Brandinchi and Capriccioli are all excellent for it.</p></div>
       <div class="note-card"><div class="n-h">Hike kit</div><p>Non-negotiable for Cala Luna and Goloritzé: proper closed shoes, 2L water per person. No exceptions in July heat.</p></div>
       <div class="note-card"><div class="n-h">Parking budget</div><p>Punta Molentis, Capriccioli and Principe are all paid parking, roughly €10–20/day — bring cash and card.</p></div>
       <div class="note-card"><div class="n-h">The two "Tahitis"</div><p>Cala Brandinchi (San Teodoro) is the one on this trip. Cala Coticcio on Caprera is the other — hike-in with a mandatory guide, a future-trip idea.</p></div>
@@ -560,32 +560,36 @@ const CRITICAL = [
 
 const DAYS = [
   {
-    num:1, place:"Cala Gonone", title:"Arrival, no rest day",
+    num:1, place:"Cala Gonone", title:"Arrival — straight to Fuili",
     date:"Wed 22 Jul", iso:"2026-07-22",
-    loc:"Olbia → Cala Gonone · ~1h30 drive",
+    loc:"Olbia → Cala Gonone → Cala Fuili",
     fieldNote:null,
     timeline:[
       {time:"10:00", tag:"land", text:"Land <b>Olbia</b>. Car pickup 10:30–11:00."},
       {time:"11:00", tag:"drive", text:"Drive to <b>Cala Gonone</b> — ~1h30 via the SS131 toward Nuoro/Dorgali."},
-      {time:"~1:00pm", tag:"beach", text:"Drop bags, don't linger — straight to <b>Spiaggia Centrale / Palmasera</b>, the town beach, zero extra driving. Real swim, first afternoon."},
-      {time:"alt", tag:"option", text:"<b>S'Abba Durche</b> — a short walk/drive past the harbor, better snorkeling, less \"resort\" feel, if you'd rather."},
-      {time:"evening", tag:"dine", text:"Dinner and a stroll — first night in town."}
+      {time:"~1:00pm", tag:"drive", text:"Check in, drop bags, don't linger — 5–10 min drive to the <b>Cala Fuili</b> car park at the end of Viale Bue Marino. Park only within the white lines, it's small and strictly controlled — fines are common otherwise."},
+      {time:"~1:15pm", tag:"hike", text:"<b>Hike down to the beach</b>: a stone stairway cut into the rock, roughly 100–165 steps, winding through Mediterranean scrub — about 5–10 minutes down. Steep in places but short; proper shoes, not flip-flops."},
+      {time:"~1:30pm", tag:"beach", text:"<b>Cala Fuili</b> — pebble-and-sand cove, crystal turquoise water, small caves at each end you can swim into, climbers often visible on the cliff face above. Great light snorkeling right off the beach."},
+      {time:"alt", tag:"option", text:"Get bored of Fuili, or the car park's full? <b>Spiaggia Centrale / Palmasera</b> — the in-town beach, zero walk, easy fallback."},
+      {time:"evening", tag:"dine", text:"Dinner and a stroll around the harbour — first night in town."}
     ],
     reservations:[
       {id:"dine-1", name:"Dinner in Cala Gonone", note:"La Favorita, Il Pescatore, or Il Nuovo Gabbiano — panoramic terrace or harborside seafood. Try the bottarga.", urgent:false}
     ]
   },
   {
-    num:2, place:"Cala Gonone", title:"Two beaches: hike + easy",
+    num:2, place:"Cala Gonone", title:"Cala Luna, then Cartoe + Osalla",
     date:"Thu 23 Jul", iso:"2026-07-23",
-    loc:"Cala Fuili → Cala Luna → Cala Cartoe",
+    loc:"Cala Fuili → Cala Luna → Cala Cartoe → Cala Osalla",
     fieldNote:null,
     timeline:[
-      {time:"7:30am", tag:"drive", text:"10 min to the <b>Cala Fuili</b> car park."},
-      {time:"8:00am", tag:"hike", text:"Hike to <b>Cala Luna</b> — 5.5km / 1h30–2h one way, moderate-to-strenuous. Closed shoes, 2L water each."},
+      {time:"7:30am", tag:"drive", text:"Back to the <b>Cala Fuili</b> car park — arrive early, spots fill fast in July."},
+      {time:"7:45am", tag:"hike", text:"Down the same stone steps to Fuili beach — you'll know the way from yesterday — then pick up the coastal path."},
+      {time:"8:00am", tag:"hike", text:"Hike to <b>Cala Luna</b> — ~5.5km / 1h30–2h from Fuili, moderate-to-strenuous, passing the small coves of Ziu Santoru and Oddoana. Well signposted but easy to miss a side trail — keep to the main coastal route. Closed shoes, 2L water each."},
       {time:"~10:00am", tag:"beach", text:"Swim, snorkel, explore the sea caves at the back of the beach."},
       {time:"~1:30pm", tag:"ferry", text:"Return <b>by boat</b>, not on foot — buy at the beach kiosk, cash, ~€20–40pp, no booking needed."},
-      {time:"~2:00pm", tag:"beach", text:"Second beach — 20–25 min drive to <b>Cala Cartoe</b>. Easier vibe, soft sand, shallow water, free parking."},
+      {time:"~2:00pm", tag:"beach", text:"~20–25 min drive north to <b>Cala Cartoe</b> — soft white sand, shallow gently-sloping water, free parking, easy vibe after the hike."},
+      {time:"~3:15pm", tag:"beach", text:"A short drive further to <b>Cala Osalla</b> — golden sand, pine-shaded, calmer and quieter than Cartoe, small beach bar on-site."},
       {time:"evening", tag:"dine", text:"Dinner in town, book ahead in July."}
     ],
     reservations:[
