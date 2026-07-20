@@ -439,6 +439,20 @@
   }
   .book-btn:hover{transform:translateY(-1px);box-shadow:0 8px 16px -8px rgba(204,138,44,.7);}
   .book-btn:focus-visible{outline:2px solid #fff;outline-offset:2px;}
+  .visit-link{
+    display:inline-flex;align-items:center;gap:5px;
+    margin-top:5px;
+    background:transparent;
+    border:1px solid rgba(239,239,230,.38);
+    color:#EFEFE6;
+    padding:4px 11px;border-radius:20px;
+    font-family:'IBM Plex Mono',monospace;
+    font-size:10px;letter-spacing:.05em;text-transform:uppercase;font-weight:500;
+    text-decoration:none;
+    transition:border-color .12s, background .12s;
+  }
+  .visit-link:hover{border-color:#EFEFE6;background:rgba(239,239,230,.1);}
+  .visit-link:focus-visible{outline:2px solid #fff;outline-offset:2px;}
   .day-date{font-size:10.5px;color:#9FD3D6;letter-spacing:.04em;margin-top:2px;}
   .tab .t-date{font-family:'IBM Plex Mono',monospace;font-size:9.5px;color:var(--ink-soft);margin-top:1px;}
   .tab.active .t-date{color:#B9CBCE;}
@@ -628,7 +642,7 @@ const DAYS = [
       {time:"evening", tag:"dine", text:"Special dinner #2."}
     ],
     reservations:[
-      {id:"dine-5", name:"Special dinner: Da Trilly", note:"Small home-restaurant, harbor views, very limited seats — book well ahead. Zi Antò or Perla Blu as backups.", urgent:true},
+      {id:"dine-5", name:"Special dinner: Ristorante Caprera", note:"Stylish but relaxed, near the harbor in La Maddalena town — excellent seafood, a proper wine list, indoor or terrace seating. La Locanda del Mirto (lush garden setting, exceptional porchetto) as the elevated backup.", urgent:true},
       {id:"tour-5", name:"Sunset boat tour (optional)", note:"2–3h, check availability once your dates are set — or skip and do the self-guided beaches instead.", urgent:false}
     ]
   },
@@ -692,7 +706,8 @@ function windowInnerHtml(c){
   if(remaining<=0){
     return '<a class="book-btn" href="'+c.url+'" target="_blank" rel="noopener">Book now <span class="arrow">→</span></a>';
   }
-  return '<span class="b-window">Opens in '+fmtCountdown(remaining)+'</span>';
+  return '<div class="b-window">Opens in '+fmtCountdown(remaining)+'</div>'
+       + '<a class="visit-link" href="'+c.url+'" target="_blank" rel="noopener">Visit site anyway <span class="arrow">→</span></a>';
 }
 
 function renderBoard(){
