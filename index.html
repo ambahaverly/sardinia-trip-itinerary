@@ -279,13 +279,40 @@
     background:var(--card);
     border:1px solid var(--line);
     border-radius:var(--radius);
-    display:grid;
-    grid-template-columns:1fr 260px;
+    display:flex;
+    flex-direction:column;
+    overflow:hidden;
     box-shadow:0 22px 50px -26px rgba(22,38,42,.35);
   }
-  @media (max-width:760px){
-    .ticket{grid-template-columns:1fr;}
+  .confirmed-banner{
+    background:#14181A;
+    padding:14px 24px;
+    display:flex;flex-wrap:wrap;
+    row-gap:8px;column-gap:28px;
   }
+  .confirmed-banner .cb-item{
+    display:flex;align-items:baseline;flex-wrap:wrap;gap:8px;
+  }
+  .confirmed-banner .cb-label{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;
+    color:#8FBFC2;
+  }
+  .confirmed-banner .cb-name{
+    font-family:'IBM Plex Sans',sans-serif;
+    font-size:13.5px;font-weight:600;color:#fff;
+  }
+  .confirmed-banner .cb-time{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12px;color:#D9D6C8;
+  }
+  .confirmed-banner .cb-status{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:9px;letter-spacing:.06em;text-transform:uppercase;
+    padding:2px 8px;border-radius:20px;
+  }
+  .confirmed-banner .cb-status.booked{background:var(--amber);color:#2B1B04;}
+  .confirmed-banner .cb-status.nobook{background:rgba(255,255,255,.15);color:#EFEFE6;}
   .ticket-main{padding:30px 30px 26px;}
   .ticket-head{
     display:flex;justify-content:space-between;align-items:flex-start;
@@ -352,41 +379,6 @@
     .t-tag{grid-column:2;grid-row:1;justify-self:end;}
     .t-text{grid-column:1 / -1;grid-row:2;}
   }
-
-  .ticket-stub{
-    padding:28px 24px;
-    background:repeating-linear-gradient(135deg, rgba(22,38,42,.02) 0 10px, transparent 10px 20px);
-    position:relative;
-  }
-  .ticket-stub::before{
-    content:"";
-    position:absolute;left:0;top:0;bottom:0;
-    border-left:2px dashed var(--line);
-  }
-  @media (max-width:760px){
-    .ticket-stub::before{left:0;top:0;right:0;bottom:auto;border-left:none;border-top:2px dashed var(--line);}
-  }
-  .stub-h{
-    font-family:'IBM Plex Mono',monospace;
-    font-size:11px;letter-spacing:.12em;text-transform:uppercase;
-    color:var(--granite);margin-bottom:14px;
-  }
-  .res-item{margin-bottom:16px;}
-  .res-item:last-child{margin-bottom:0;}
-  .res-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;}
-  .res-name{font-size:14px;font-weight:600;color:var(--ink);line-height:1.35;}
-  .res-note{font-size:12.5px;color:var(--ink-soft);margin-top:3px;line-height:1.5;}
-  .res-flag{
-    font-family:'IBM Plex Mono',monospace;
-    font-size:9.5px;letter-spacing:.06em;text-transform:uppercase;
-    padding:2px 7px;border-radius:20px;white-space:nowrap;
-  }
-  .res-flag.urgent{background:var(--amber);color:#2B1B04;}
-  .res-flag.chill{background:var(--line-soft);color:var(--ink-soft);}
-  .res-item.is-booked .res-name{text-decoration:line-through;opacity:.55;}
-
-  .stub-check .chk label{border-color:var(--line);}
-  .res-row{display:flex;justify-content:space-between;align-items:center;gap:10px;}
 
   /* ---------- footer ---------- */
   .footer{padding:40px 0 60px;}
@@ -510,7 +502,7 @@
   <section class="board-section">
     <div class="board-head">
       <h2>Departures — book now</h2>
-      <div class="progress-pill" id="progress-pill">0 / 9 secured</div>
+      <div class="progress-pill" id="progress-pill">0 / 2 secured</div>
     </div>
     <div class="board" id="board"></div>
     <div class="board-foot">Everything else on this trip is walk-up access — these two are the only beaches with a hard booking window. Countdown targets are our best reading of each operator's stated pattern — worth a quick glance at the site itself once it flips to "book now."</div>
@@ -573,8 +565,9 @@ const DAYS = [
       {time:"alt", tag:"option", text:"Get bored of Fuili, or the car park's full? <b>Spiaggia Centrale / Palmasera</b> — the in-town beach, zero walk, easy fallback."},
       {time:"evening", tag:"dine", text:"Dinner and a stroll around the harbour — first night in town."}
     ],
-    reservations:[
-      {id:"dine-1", name:"Dinner in Cala Gonone", note:"La Favorita, Il Pescatore, or Il Nuovo Gabbiano — panoramic terrace or harborside seafood. Try the bottarga.", urgent:false}
+    confirmed:[
+      {label:"Dinner", name:"Ristorante il Banjo", time:"7:30pm", status:"nobook"},
+      {label:"Evening", name:"Bue Marino Cocktail Bar", time:"9:00pm", status:"nobook"}
     ]
   },
   {
@@ -590,10 +583,10 @@ const DAYS = [
       {time:"~1:30pm", tag:"ferry", text:"Return <b>by boat</b>, not on foot — buy at the beach kiosk, cash, ~€20–40pp, no booking needed."},
       {time:"~2:00pm", tag:"beach", text:"~20–25 min drive north to <b>Cala Cartoe</b> — soft white sand, shallow gently-sloping water, free parking, easy vibe after the hike."},
       {time:"~3:15pm", tag:"beach", text:"A short drive further to <b>Cala Osalla</b> — golden sand, pine-shaded, calmer and quieter than Cartoe, small beach bar on-site."},
-      {time:"evening", tag:"dine", text:"Dinner in town, book ahead in July."}
+      {time:"evening", tag:"dine", text:"Dinner in town."}
     ],
-    reservations:[
-      {id:"dine-2", name:"Dinner in Cala Gonone", note:"Bue Marino (waterfront) or San Francisco (casual pizza + seafood pasta) after a long hike.", urgent:false}
+    confirmed:[
+      {label:"Dinner", name:"Ristorante 4 Mori", time:"8:00pm", status:"nobook"}
     ]
   },
   {
@@ -608,10 +601,10 @@ const DAYS = [
       {time:"~10:30am", tag:"beach", text:"Swim, snorkel, the Aguglia pinnacle and natural arch. Shade arrives by ~4pm — most people head out then."},
       {time:"~1:30pm", tag:"hike", text:"Hike back up, ~2h — tougher than the descent."},
       {time:"~3:30pm", tag:"drive", text:"Drive Golgo → Villasimius, ~2h."},
-      {time:"~6:30pm", tag:"arrive", text:"Realistic arrival. Check in, keep dinner simple tonight."}
+      {time:"~6:30pm", tag:"arrive", text:"Realistic arrival. Check in, freshen up before dinner."}
     ],
-    reservations:[
-      {id:"dine-3", name:"Dinner in Villasimius", note:"Pepe Nero or Il Giardino — easy, no-fuss, exactly what you want tonight.", urgent:false}
+    confirmed:[
+      {label:"Dinner", name:"La Vela", time:"8:15pm", status:"booked"}
     ]
   },
   {
@@ -623,31 +616,33 @@ const DAYS = [
       {time:"8:30am", tag:"beach", text:"<b>Punta Molentis</b> — white sand and granite boulders, excellent snorkeling. No booking, but arrive early: small, fills fast."},
       {time:"midday", tag:"beach", text:"10–15 min to <b>Cala Pira</b> — quieter, white sand, a good contrast."},
       {time:"optional", tag:"beach", text:"<b>Porto Sa Ruxi</b>, or loop back to Porto Giunco, if there's energy left."},
-      {time:"evening", tag:"dine", text:"Special dinner #1 — the standout \"aesthetic dinner\" night in Villasimius."}
+      {time:"evening", tag:"dine", text:"Dinner at Kento — your big night out in Villasimius, then drinks in town after (it's a Saturday)."}
     ],
-    reservations:[
-      {id:"dine-4", name:"Special dinner: Kento", note:"Bay Restaurant & Lookout at Falkensteiner Resort Capo Boi — upscale, sunset views. Reserve as soon as your date is fixed. Arcada is the backup if it's full.", urgent:true}
+    confirmed:[
+      {label:"Dinner", name:"Kento, Villasimius", time:"7:00pm", status:"booked"},
+      {label:"Then", name:"Out for drinks", time:"Saturday night", status:"nobook"}
     ]
   },
   {
     num:5, place:"→ La Maddalena", title:"Beach break, then the island",
     date:"Sun 26 Jul", iso:"2026-07-26",
     loc:"Villasimius → San Teodoro → Palau → ferry",
-    fieldNote:'The Brandinchi stop pushes your La Maddalena arrival to ~2:30–3pm instead of early afternoon — you get the back half of the island day, not the whole thing. Worth it for the beach break on a long drive.',
+    fieldNote:'The Brandinchi stop pushes your La Maddalena arrival to ~3pm instead of early afternoon — you get the back half of the island day, not the whole thing. Worth it for the beach break on a long drive.',
     timeline:[
       {time:"—", tag:"book", text:"Confirm your booking on <a class=\"inline-link\" href=\"https://app.santeodorospiagge.cloud/prenotazioni?lang=en\" target=\"_blank\" rel=\"noopener\">San Teodoro Spiagge</a> — see the departures board up top for live status."},
       {time:"7:00am", tag:"drive", text:"Depart Villasimius → San Teodoro, ~3h25–3h40. Coffee stop around Cagliari."},
       {time:"~10:45am", tag:"beach", text:'<b>Cala Brandinchi / "Little Tahiti"</b> — bright white sand, shallow turquoise water, pine forest backdrop, views to Tavolara. Budget 1.5–2h, it\'s a break, not a full beach day.'},
       {time:"~12:30pm", tag:"drive", text:"San Teodoro → Palau, ~1h05–1h10."},
-      {time:"~2:00pm", tag:"ferry", text:"Arrive Palau, ferry to La Maddalena (15–20 min, roughly every 30–60 min). Bring the car (~€16–30 one-way) or park + scooter."},
-      {time:"~2:45pm", tag:"arrive", text:"Check in, late lunch near Cala Gavetta."},
+      {time:"2:15pm", tag:"ferry", text:"Check in at Palau port for your booked <b>2:45pm (14:45) sailing</b> to La Maddalena — arrive at least 30 min early with the car."},
+      {time:"2:45pm", tag:"ferry", text:"Ferry to La Maddalena (15–20 min crossing) — return ticket already booked."},
+      {time:"~3:00pm", tag:"arrive", text:"Check in, late lunch near Cala Gavetta."},
       {time:"afternoon", tag:"option", text:"Either a <b>sunset/aperitivo boat tour</b> (2–3h, check availability once dates are set) or a self-guided circuit — <b>Spiaggia di Cala Spalmatore</b> and <b>Bassa Trinità</b>, both drivable, no booking."},
       {time:"sunset", tag:"beach", text:"Punta Tegge or Cala Francese."},
-      {time:"evening", tag:"dine", text:"Special dinner #2."}
+      {time:"evening", tag:"dine", text:"Dinner at Sergeant Pepper's Pizzeria."}
     ],
-    reservations:[
-      {id:"dine-5", name:"Special dinner: Ristorante Caprera", note:"Stylish but relaxed, near the harbor in La Maddalena town — excellent seafood, a proper wine list, indoor or terrace seating. La Locanda del Mirto (lush garden setting, exceptional porchetto) as the elevated backup.", urgent:true},
-      {id:"tour-5", name:"Sunset boat tour (optional)", note:"2–3h, check availability once your dates are set — or skip and do the self-guided beaches instead.", urgent:false}
+    confirmed:[
+      {label:"Ferry", name:"Palau → La Maddalena, return", time:"2:45pm — £17.50pp", status:"booked"},
+      {label:"Dinner", name:"Sergeant Pepper's Pizzeria", time:"", status:"nobook"}
     ]
   },
   {
@@ -667,8 +662,8 @@ const DAYS = [
       {time:"8:30pm", tag:"land", text:"At the airport."},
       {time:"10:30pm", tag:"land", text:"Flight home."}
     ],
-    reservations:[
-      {id:"dine-6", name:"Dinner: La Pergola in Giardino", note:"Right in the Piazzetta, garden setting with live piano — call ahead for an early table. Cibo or Crazy Pizza as faster backups.", urgent:true}
+    confirmed:[
+      {label:"Dinner", name:"Agriturismo Li Paladini or Il Gatto Fuori (Pittulongu)", time:"", status:"nobook"}
     ]
   }
 ];
@@ -684,9 +679,7 @@ document.getElementById("route-line").innerHTML = ROUTE.map((s,i)=>
 
 // ---------- render: board ----------
 function allCheckableIds(){
-  const ids = CRITICAL.map(c=>c.id);
-  DAYS.forEach(d=>d.reservations.forEach(r=>ids.push(r.id)));
-  return ids;
+  return CRITICAL.map(c=>c.id);
 }
 function renderProgress(){
   const total = allCheckableIds().length;
@@ -765,25 +758,18 @@ function renderDay(){
   const timelineHtml = d.timeline.map(t=>
     '<li><div class="t-time">'+t.time+'</div><div class="t-tag">'+t.tag+'</div><div class="t-text">'+t.text+'</div></li>'
   ).join("");
-  const resHtml = d.reservations.map(r=>{
-    const isBooked = booked.has(r.id);
-    return '<div class="res-item '+(isBooked?'is-booked':'')+'">'
-      + '<div class="res-row">'
-        + '<div style="flex:1;">'
-          + '<div class="res-top"><div class="res-name">'+r.name+'</div>'
-          + '<span class="res-flag '+(r.urgent?'urgent':'chill')+'">'+(r.urgent?'reserve now':'walk-in ok')+'</span></div>'
-          + '<div class="res-note">'+r.note+'</div>'
-        + '</div>'
-      + '</div>'
-      + '<div class="stub-check" style="margin-top:8px;display:flex;align-items:center;gap:8px;">'
-        + '<div class="chk"><input type="checkbox" id="cb-'+r.id+'" '+(isBooked?'checked':'')+' onchange="toggle(\''+r.id+'\')"><label for="cb-'+r.id+'"></label></div>'
-        + '<span style="font-family:\'IBM Plex Mono\',monospace;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-soft);">'+(isBooked?'booked':'mark booked')+'</span>'
-      + '</div>'
-    + '</div>';
-  }).join("");
+  const bannerHtml = (d.confirmed||[]).map(c=>
+    '<div class="cb-item">'
+      + '<span class="cb-label">'+c.label+'</span>'
+      + '<span class="cb-name">'+c.name+'</span>'
+      + (c.time ? '<span class="cb-time">'+c.time+'</span>' : '')
+      + '<span class="cb-status '+c.status+'">'+(c.status==="booked"?"booked":"no booking")+'</span>'
+    + '</div>'
+  ).join("");
 
   el.innerHTML =
     '<div class="ticket">'
+      + '<div class="confirmed-banner">'+bannerHtml+'</div>'
       + '<div class="ticket-main">'
         + '<div class="ticket-head">'
           + '<div><div class="eyebrow d-eyebrow">DAY 0'+d.num+' · '+d.place.toUpperCase()+'</div><h3>'+d.title+'</h3><div class="day-date" style="color:var(--sea-deep);">'+d.date+' 2026</div></div>'
@@ -792,10 +778,6 @@ function renderDay(){
         + '<div style="height:18px;"></div>'
         + fieldNoteHtml
         + '<ul class="timeline">'+timelineHtml+'</ul>'
-      + '</div>'
-      + '<div class="ticket-stub">'
-        + '<div class="stub-h">Tonight&rsquo;s reservations</div>'
-        + resHtml
       + '</div>'
     + '</div>';
 }
