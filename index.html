@@ -502,10 +502,10 @@
   <section class="board-section">
     <div class="board-head">
       <h2>Departures — book now</h2>
-      <div class="progress-pill" id="progress-pill">0 / 2 secured</div>
+      <div class="progress-pill" id="progress-pill">0 / 1 secured</div>
     </div>
     <div class="board" id="board"></div>
-    <div class="board-foot">Everything else on this trip is walk-up access — these two are the only beaches with a hard booking window. Countdown targets are our best reading of each operator's stated pattern — worth a quick glance at the site itself once it flips to "book now."</div>
+    <div class="board-foot">Everything else on this trip is walk-up access — Cala Brandinchi is the only beach left with a hard booking window, now that Goloritzé is a boat-day view rather than a hike-in. Countdown target is our best reading of the operator's stated pattern — worth a quick glance at the site itself once it flips to "book now."</div>
   </section>
 </div>
 
@@ -528,8 +528,8 @@
     <div class="notes-grid">
       <div class="note-card"><div class="n-h">Driving</div><p>Right-hand side. SS131 and SS125 are the main arteries — easy, well-marked. Days 3 and 5 are the long-haul days.</p></div>
       <div class="note-card"><div class="n-h">Dining hours</div><p>Nothing really gets going before 8pm, and terraces stay lively past 10 — plan your "special" nights accordingly, and your Porto Cervo night early.</p></div>
-      <div class="note-card"><div class="n-h">Snorkel gear</div><p>Worth packing your own mask — Cala Fuili, Cala Luna, Cala Cartoe, Cala Osalla, Punta Molentis, Cala Brandinchi and Capriccioli are all excellent for it.</p></div>
-      <div class="note-card"><div class="n-h">Hike kit</div><p>Non-negotiable for Cala Luna and Goloritzé: proper closed shoes, 2L water per person. No exceptions in July heat.</p></div>
+      <div class="note-card"><div class="n-h">Snorkel gear</div><p>Worth packing your own mask — Cala Fuili, Cala Luna, Cala Mariolu, Cala Biriala, Punta Molentis, Cala Brandinchi and Capriccioli are all excellent for it.</p></div>
+      <div class="note-card"><div class="n-h">Hike kit</div><p>The only real climb left is the ~100–165 step stairway down to Cala Fuili on Day 1 — short (5–10 min) but wear proper shoes. With Goloritzé and Cala Luna now done by boat, there's no big trek to train for.</p></div>
       <div class="note-card"><div class="n-h">Parking budget</div><p>Punta Molentis, Capriccioli and Principe are all paid parking, roughly €10–20/day — bring cash and card.</p></div>
       <div class="note-card"><div class="n-h">The two "Tahitis"</div><p>Cala Brandinchi (San Teodoro) is the one on this trip. Cala Coticcio on Caprera is the other — hike-in with a mandatory guide, a future-trip idea.</p></div>
     </div>
@@ -542,9 +542,6 @@ const ROUTE = ["OLB","CALA GONONE","VILLASIMIUS","LA MADDALENA","OLB"];
 const TRIP_START = "2026-07-22T00:00:00+02:00";
 
 const CRITICAL = [
-  { id:"beach-goloritze", name:"Cala Goloritzé", detail:"~€7pp · capped at 250 people at a time",
-    dayNum:"DAY 03", dayDate:"Fri 24 Jul", opensAt:"2026-07-21T00:00:00+02:00",
-    url:"https://heartofsardinia.com/cala-goloritze" },
   { id:"beach-brandinchi", name:'Cala Brandinchi — "Little Tahiti"', detail:"~€2pp entry · parking separate",
     dayNum:"DAY 05", dayDate:"Sun 26 Jul", opensAt:"2026-07-24T18:00:00+02:00",
     url:"https://app.santeodorospiagge.cloud/prenotazioni?lang=en" }
@@ -571,18 +568,19 @@ const DAYS = [
     ]
   },
   {
-    num:2, place:"Cala Gonone", title:"Cala Luna, then Cartoe + Osalla",
+    num:2, place:"Cala Gonone", title:"Full-day boat: the whole gulf",
     date:"Thu 23 Jul", iso:"2026-07-23",
-    loc:"Cala Fuili → Cala Luna → Cala Cartoe → Cala Osalla",
-    fieldNote:null,
+    loc:"Cala Luna → Sisine → Biriala → Mariolu → Goloritzé, by boat",
+    fieldNote:"Boats can't land at Goloritzé — a buoy line sits ~300m out. You can admire it and swim near the boat, but actually standing on the sand means swimming a serious 300m each way, and (since 2025) the same Heart of Sardinia booking hikers need. Treat it as the view, not the destination.",
     timeline:[
-      {time:"7:30am", tag:"drive", text:"Back to the <b>Cala Fuili</b> car park — arrive early, spots fill fast in July."},
-      {time:"7:45am", tag:"hike", text:"Down the same stone steps to Fuili beach — you'll know the way from yesterday — then pick up the coastal path."},
-      {time:"8:00am", tag:"hike", text:"Hike to <b>Cala Luna</b> — ~5.5km / 1h30–2h from Fuili, moderate-to-strenuous, passing the small coves of Ziu Santoru and Oddoana. Well signposted but easy to miss a side trail — keep to the main coastal route. Closed shoes, 2L water each."},
-      {time:"~10:00am", tag:"beach", text:"Swim, snorkel, explore the sea caves at the back of the beach."},
-      {time:"~1:30pm", tag:"ferry", text:"Return <b>by boat</b>, not on foot — buy at the beach kiosk, cash, ~€20–40pp, no booking needed."},
-      {time:"~2:00pm", tag:"beach", text:"~20–25 min drive north to <b>Cala Cartoe</b> — soft white sand, shallow gently-sloping water, free parking, easy vibe after the hike."},
-      {time:"~3:15pm", tag:"beach", text:"A short drive further to <b>Cala Osalla</b> — golden sand, pine-shaded, calmer and quieter than Cartoe, small beach bar on-site."},
+      {time:"—", tag:"book", text:"Book the dinghy ahead — no license needed, ~15 min briefing and you're off. <a class=\"inline-link\" href=\"https://daymar.it/en/boat-rental-cala-gonone/\" target=\"_blank\" rel=\"noopener\">Daymar</a> or similar, ~€140–160/day for a boat that fits two, plus fuel paid on return (~€50–60 for the full run to Goloritzé and back)."},
+      {time:"8:30am", tag:"drive", text:"Pick up at the harbour, Piazzale del Porto. Boat has a shade canopy — good, since there's no escaping the sun otherwise. Sunscreen and hats anyway."},
+      {time:"9:00am", tag:"beach", text:"<b>Cala Luna</b> then <b>Cala Sisine</b> — the first two coves heading south, ~30–45 min out. Quick stops, the best is still ahead."},
+      {time:"~10:30am", tag:"beach", text:"<b>Cala Biriala</b> — look for the <b>Piscine di Venere</b>, a series of natural pools cut into the rock, well worth a swim."},
+      {time:"~12:00pm", tag:"beach", text:"<b>Cala Mariolu</b> — arguably the single best beach in Sardinia, pale pink-white pebbles, unreal water. Good spot to anchor for lunch on board."},
+      {time:"~1:30pm", tag:"beach", text:"<b>Cala dei Gabbiani</b>, then on to <b>Cala Goloritzé</b> for the view and a swim near the boat — remember, no landing without a booking."},
+      {time:"~2:30pm", tag:"drive", text:"Head back north, revisiting whichever cove caught your eye on the way down."},
+      {time:"~3:30pm", tag:"drive", text:"Back at the harbour — return a little ahead of your nominal 5pm slot to dodge the end-of-day fuel queue."},
       {time:"evening", tag:"dine", text:"Dinner in town."}
     ],
     confirmed:[
@@ -590,18 +588,17 @@ const DAYS = [
     ]
   },
   {
-    num:3, place:"→ Villasimius", title:"The big one: Goloritzé",
+    num:3, place:"→ Villasimius", title:"Scenic drive: Red Rocks south",
     date:"Fri 24 Jul", iso:"2026-07-24",
-    loc:"Cala Gonone → Golgo plateau → Villasimius",
-    fieldNote:"This day is dominated by Goloritzé and the two drives either side of it. No room for a second beach — dedicate the whole day.",
+    loc:"Cala Gonone → Santa Maria Navarrese → Arbatax → Villasimius",
+    fieldNote:"A genuinely long day behind the wheel — total driving is more like 4–4.5h versus the direct 2h23m route — but broken up by two proper stops it doesn't feel like a slog. And you'll see this same coastline from land the day after seeing it from the water.",
     timeline:[
-      {time:"—", tag:"book", text:"Confirm your booking on <a class=\"inline-link\" href=\"https://heartofsardinia.com/cala-goloritze\" target=\"_blank\" rel=\"noopener\">Heart of Sardinia</a> for this exact date before setting off — see the departures board up top for live status."},
-      {time:"7:00am", tag:"drive", text:"Depart Cala Gonone → <b>Su Porteddu / Golgo plateau</b> trailhead near Baunei, ~1h45 on a winding road."},
-      {time:"~8:45am", tag:"hike", text:"Hike down, ~1.5–2h."},
-      {time:"~10:30am", tag:"beach", text:"Swim, snorkel, the Aguglia pinnacle and natural arch. Shade arrives by ~4pm — most people head out then."},
-      {time:"~1:30pm", tag:"hike", text:"Hike back up, ~2h — tougher than the descent."},
-      {time:"~3:30pm", tag:"drive", text:"Drive Golgo → Villasimius, ~2h."},
-      {time:"~6:30pm", tag:"arrive", text:"Realistic arrival. Check in, freshen up before dinner."}
+      {time:"9:00am", tag:"drive", text:"Relaxed start, no hike to rush for. Check out, then onto the <b>SS125</b> south — regularly rated one of the best driving roads in Sardinia."},
+      {time:"~10:00am", tag:"beach", text:"<b>Santa Maria Navarrese</b> (~1h drive, through the Supramonte mountains and gorges) — Blue Flag beach, a 1,000-year-old olive tree in the main square, a 17th-century Spanish watchtower. Good spot for a swim and lunch."},
+      {time:"~1:00pm", tag:"drive", text:"Continue to <b>Arbatax</b>, ~20–30 min further."},
+      {time:"~1:30pm", tag:"beach", text:"<b>Le Rocce Rosse</b> — striking red porphyry rocks right at the sea, a genuinely unusual photo stop, quick swim if you fancy it."},
+      {time:"~2:30pm", tag:"drive", text:"On to Villasimius — the longer leg, budget ~2.5–3h from here."},
+      {time:"~5:30–6:30pm", tag:"arrive", text:"Realistic arrival. Check in, freshen up before dinner."}
     ],
     confirmed:[
       {label:"Dinner", name:"La Vela", time:"8:15pm", status:"booked"}
